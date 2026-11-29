@@ -26,6 +26,7 @@ def main():
             pk.add(dpp.TYPE_TO_PACKAGE[t])
     also = {x.strip() for x in a.also.split(",") if x.strip()}
     n = dpp.scaffold(dpp.framework_root(), a.out, a.profile, pk, a.strip_guidance, a.examples, a.framework_url, also)
-    print(f"scaffold: wrote {n} documents plus the manifest to {a.out} (profile={a.profile}, packages={sorted(pk) or "none"})")
+    packages = sorted(pk) or "none"
+    print(f"scaffold: wrote {n} documents plus the manifest to {a.out} (profile={a.profile}, packages={packages})")
 
 main()
